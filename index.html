@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>2027 새해 깜짝 선물 🎀</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2027 새해 깜짝 선물이 도착했어요 🎀" />
+  <meta property="og:description" content="2027 새해 깜짝 선물이 도착했어요! 눌러서 확인해 보세요 ✨" />
+  <meta property="og:image" content="https://zzzinim.github.io/New-year-project/assets/hero-sheep-3d.jpg" />
+  <meta property="og:url" content="https://zzzinim.github.io/New-year-project/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#d8dcf3" />
+  <style>
+    /*
+     * Design concept (own-look):
+     * Three possibilities considered:
+     * 1) Glossy dark city LED billboard (like vivatok)
+     * 2) Traditional Korean hanji envelope with gold wax stamp
+     * 3) Soft pastel watercolor snow-globe storybook with chubby round plush buddies holding a star wand
+     *
+     * Chosen: (3) Soft pastel tactile 3D matte toy world — fits the user's request for
+     * cute rounded UI mood and dimensional 3D mascot characters.
+     * Ground: dreamy twilight lavender (#c9d1ee) fading to blush pink (#f7dfe8) and warm cream (#fff6ec).
+     * Ink: rounded cocoa brown (#4b3832) for high contrast (> 7:1) and cozy picture-book warmth.
+     * Accents: butter yellow (#ffe16b), strawberry blush (#ff9db5), soft mint (#98e0c7).
+     */
+
+    :root {
+      --bg-top: #c7d1f0;
+      --bg-mid: #f6e0ea;
+      --bg-bot: #fff7ee;
+      --ink: #4b3832;
+      --ink-soft: #755b52;
+      --card: rgba(255, 253, 249, 0.86);
+      --card-line: rgba(133, 99, 86, 0.22);
+      --yellow: #ffe26a;
+      --yellow-deep: #f4be2a;
+      --pink: #ffa2b9;
+      --pink-deep: #ef7495;
+      --mint: #9fe3cb;
+      --mint-deep: #5ab898;
+      --shadow: 0 12px 30px rgba(96, 73, 102, 0.14);
+      --radius-lg: 28px;
+      --radius-pill: 999px;
+      --font-display: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --font-body: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 56%, var(--bg-bot) 100%);
+      overflow-x: hidden;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding:
+        max(20px, env(safe-area-inset-top))
+        16px
+        max(28px, env(safe-area-inset-bottom))
+        16px;
+    }
+
+    /* Full-screen snow / sparkle / fireworks canvas */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .wrap {
+        max-width: 520px;
+      }
+    }
+
+    .stage {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      animation: stageIn 0.45s cubic-bezier(0.22, 1.25, 0.36, 1) both;
+    }
+
+    .stage.active {
+      display: flex;
+    }
+
+    @keyframes stageIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Soft pill header showing sender name */
+    .sender-line {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 6vw, 28px);
+      line-height: 1.35;
+      color: var(--ink);
+      margin: 0;
+      padding: 0 8px;
+      word-break: keep-all;
+    }
+
+    .sender-highlight {
+      display: inline-block;
+      color: #d94d77;
+      background: linear-gradient(transparent 58%, rgba(255, 226, 106, 0.85) 58%);
+      padding: 0 4px;
+      border-radius: 6px;
+    }
+
+    .sub-caption {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin: -4px 0 2px;
+    }
+
+    /* Storybook illustration frame */
+    .art-frame {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 30px;
+      overflow: hidden;
+      background: #e9e4f3;
+      border: 3px solid #fffdf9;
+      box-shadow: var(--shadow), 0 0 0 2px rgba(75, 56, 50, 0.14);
+      aspect-ratio: 4 / 3;
+    }
+
+    .art-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .art-float {
+      animation: gentleBob 3.6s ease-in-out infinite;
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Stage 1: tappable glowing star button */
+    .star-btn {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 8px 18px;
+      min-width: 160px;
+      min-height: 92px;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 18px;
+      transition: transform 0.16s ease;
+    }
+
+    .star-btn:active {
+      transform: scale(0.92);
+    }
+
+    .star-orb {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #fffbe0 0%, var(--yellow) 58%, #ffc848 100%);
+      border: 3px solid var(--ink);
+      box-shadow: 0 8px 0 rgba(75, 56, 50, 0.18), 0 0 26px rgba(255, 224, 102, 0.85);
+      display: grid;
+      place-items: center;
+      animation: pulseGlow 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1) rotate(-3deg); }
+      50% { transform: scale(1.07) rotate(3deg); }
+    }
+
+    .tap-hint {
+      font-family: var(--font-display);
+      font-size: 17px;
+      color: var(--ink);
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 6px 16px;
+      box-shadow: 0 4px 0 rgba(75, 56, 50, 0.12);
+    }
+
+    /* Stage 2: Countdown */
+    .countdown-wrap {
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .countdown-num {
+      font-family: var(--font-display);
+      font-size: clamp(92px, 28vw, 132px);
+      line-height: 1;
+      color: #fffdf9;
+      -webkit-text-stroke: 5px var(--ink);
+      paint-order: stroke fill;
+      text-shadow: 0 10px 0 rgba(239, 116, 149, 0.45);
+      animation: popCount 0.72s cubic-bezier(0.22, 1.5, 0.36, 1) both;
+    }
+
+    .countdown-label {
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--ink);
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 7px 18px;
+    }
+
+    @keyframes popCount {
+      0% { transform: scale(0.35) rotate(-10deg); opacity: 0; }
+      55% { transform: scale(1.16) rotate(3deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0); opacity: 1; }
+    }
+
+    /* Stage 3: Tappable 2027 Balloon */
+    .balloon-stage {
+      min-height: 410px;
+      justify-content: center;
+    }
+
+    .balloon-btn {
+      position: relative;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 6px;
+      min-width: 220px;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: floatBalloon 2.8s ease-in-out infinite;
+      transition: transform 0.14s ease;
+    }
+
+    .balloon-btn:active {
+      transform: scale(0.91);
+    }
+
+    @keyframes floatBalloon {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-12px) rotate(1.5deg); }
+    }
+
+    .balloon-body {
+      position: relative;
+      width: 196px;
+      height: 214px;
+      border-radius: 50% 50% 47% 47% / 44% 44% 56% 56%;
+      background: radial-gradient(circle at 32% 28%, #fff6f8 0%, #ffc2d4 40%, #ff93b3 100%);
+      border: 3.5px solid var(--ink);
+      box-shadow:
+        inset -10px -12px 0 rgba(217, 77, 119, 0.18),
+        0 14px 28px rgba(217, 77, 119, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .balloon-body::after {
+      content: "";
+      position: absolute;
+      bottom: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 12px;
+      background: #ff93b3;
+      border: 3px solid var(--ink);
+      border-radius: 4px 4px 8px 8px;
+    }
+
+    .balloon-gloss {
+      position: absolute;
+      top: 26px;
+      left: 34px;
+      width: 34px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.52);
+      transform: rotate(22deg);
+    }
+
+    .balloon-year {
+      font-family: var(--font-display);
+      font-size: 56px;
+      line-height: 1;
+      color: #fffdf9;
+      -webkit-text-stroke: 3.5px var(--ink);
+      paint-order: stroke fill;
+      letter-spacing: 2px;
+    }
+
+    .balloon-tiny-face {
+      font-size: 15px;
+      color: var(--ink);
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-top: 2px;
+    }
+
+    .balloon-string {
+      width: 3px;
+      height: 36px;
+      background: var(--ink);
+      margin-top: 9px;
+      border-radius: 2px;
+    }
+
+    .name-sign {
+      background: #fff9e8;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      padding: 6px 18px;
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--ink);
+      box-shadow: 0 5px 0 rgba(75, 56, 50, 0.14);
+      transform: rotate(-2deg);
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Stage 4: Final greeting card & share builder */
+    .reveal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-size: 19px;
+      color: var(--ink);
+      background: var(--yellow);
+      border: 2.5px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 6px 18px;
+      box-shadow: 0 4px 0 rgba(75, 56, 50, 0.15);
+    }
+
+    .message-card {
+      width: 100%;
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 3px solid var(--ink);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      box-shadow: 0 8px 0 rgba(75, 56, 50, 0.12), var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .message-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 7.2vw, 32px);
+      line-height: 1.25;
+      color: #d94d77;
+      margin: 0;
+    }
+
+    .message-body {
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: var(--ink);
+      margin: 0;
+      word-break: keep-all;
+    }
+
+    .message-sign {
+      font-family: var(--font-display);
+      font-size: 19px;
+      color: var(--ink);
+      margin: 4px 0 0;
+    }
+
+    /* Make-your-own link box */
+    .share-card {
+      width: 100%;
+      background: #fffdf9;
+      border: 3px solid var(--ink);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      box-shadow: 0 8px 0 rgba(75, 56, 50, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .share-heading {
+      font-family: var(--font-display);
+      font-size: 20px;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .share-desc {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      margin: -6px 0 0;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .name-input {
+      flex: 1;
+      min-width: 0;
+      height: 48px;
+      padding: 0 14px;
+      border-radius: 16px;
+      border: 2.5px solid var(--ink);
+      background: #fff9f2;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .name-input::placeholder {
+      color: #a48d84;
+      font-weight: 400;
+    }
+
+    .name-input:focus {
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(255, 162, 185, 0.55);
+    }
+
+    .btn {
+      min-height: 48px;
+      border-radius: 16px;
+      border: 2.5px solid var(--ink);
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: var(--ink);
+      cursor: pointer;
+      padding: 0 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 0 rgba(75, 56, 50, 0.16);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(75, 56, 50, 0.16);
+    }
+
+    .btn-pink {
+      background: var(--pink);
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+    }
+
+    .btn-mint {
+      background: var(--mint);
+    }
+
+    .btn-white {
+      background: #fffdf9;
+    }
+
+    .result-box {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      background: #f9f2f7;
+      border: 2px dashed rgba(75, 56, 50, 0.35);
+      border-radius: 18px;
+      padding: 12px;
+      text-align: left;
+    }
+
+    .result-box.show {
+      display: flex;
+      animation: stageIn 0.25s ease both;
+    }
+
+    .url-preview {
+      font-family: var(--font-body);
+      font-size: 13px;
+      color: var(--ink);
+      background: #ffffff;
+      border: 1.5px solid rgba(75, 56, 50, 0.22);
+      border-radius: 12px;
+      padding: 10px 12px;
+      word-break: break-all;
+      line-height: 1.45;
+      margin: 0;
+      user-select: all;
+      -webkit-user-select: all;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .tiny-note {
+      font-size: 12px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+      margin: 0;
+      text-align: center;
+      word-break: keep-all;
+    }
+
+    .replay-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .btn-small {
+      min-height: 44px;
+      font-size: 14.5px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #fffdf9;
+      font-family: var(--font-display);
+      font-size: 15px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 20;
+      max-width: calc(100% - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .art-float,
+      .star-orb,
+      .balloon-btn {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <main class="wrap">
+    <!-- Stage 1: Arrival -->
+    <section id="stage-1" class="stage active" aria-label="새해 선물 도착">
+      <p class="sender-line">
+        <span id="s1-name" class="sender-highlight">임지은</span>님이<br />
+        새해 깜짝 선물을 남겼어요
+      </p>
+      <p class="sub-caption">2027 · 새해 깜짝 인사 카드</p>
+
+      <div class="art-frame art-float">
+        <img src="assets/hero-sheep-3d.jpg" alt="노란 별 아래 나란히 있는 곰, 양, 토끼 3D 캐릭터" />
+      </div>
+
+      <button id="btn-star" class="star-btn" type="button" aria-label="별을 눌러 새해 선물 열기">
+        <span class="star-orb" aria-hidden="true">
+          <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
+            <path d="M32 7L39.6 22.8L57 25.2L44.4 37.3L47.5 54.6L32 46.3L16.5 54.6L19.6 37.3L7 25.2L24.4 22.8L32 7Z"
+              fill="#FFFDF2" stroke="#4B3832" stroke-width="4" stroke-linejoin="round"/>
+            <circle cx="26.5" cy="31.5" r="2.2" fill="#4B3832"/>
+            <circle cx="37.5" cy="31.5" r="2.2" fill="#4B3832"/>
+            <path d="M29.5 35.5C30.8 37 33.2 37 34.5 35.5" stroke="#4B3832" stroke-width="2.4" stroke-linecap="round"/>
+            <ellipse cx="22.5" cy="34.5" rx="2.4" ry="1.4" fill="#FFA2B9"/>
+            <ellipse cx="41.5" cy="34.5" rx="2.4" ry="1.4" fill="#FFA2B9"/>
+          </svg>
+        </span>
+        <span class="tap-hint">반짝이 별을 눌러 보세요</span>
+      </button>
+    </section>
+
+    <!-- Stage 2: Countdown -->
+    <section id="stage-2" class="stage countdown-wrap" aria-label="새해 카운트다운">
+      <div id="countdown-num" class="countdown-num">3</div>
+      <div class="countdown-label">곧 2027년이 열려요!</div>
+    </section>
+
+    <!-- Stage 3: Balloon Pop -->
+    <section id="stage-3" class="stage balloon-stage" aria-label="2027 풍선 터뜨리기">
+      <p class="sender-line">
+        <span id="s3-name" class="sender-highlight">임지은</span>님의 소원이 담긴 풍선
+      </p>
+
+      <button id="btn-balloon" class="balloon-btn" type="button" aria-label="2027 풍선을 눌러 새해 인사 보기">
+        <div class="balloon-body">
+          <div class="balloon-gloss" aria-hidden="true"></div>
+          <span class="balloon-year">2027</span>
+          <span class="balloon-tiny-face">• ᴗ •</span>
+        </div>
+        <div class="balloon-string" aria-hidden="true"></div>
+        <div id="balloon-sign" class="name-sign">임지은</div>
+      </button>
+
+      <span class="tap-hint">2027 풍선을 톡! 눌러 보세요</span>
+    </section>
+
+    <!-- Stage 4: Reveal + Make Your Own URL -->
+    <section id="stage-4" class="stage" aria-label="새해 인사와 내 이름으로 공유하기">
+      <div class="reveal-badge">
+        <span>FROM.</span>
+        <span id="s4-badge-name">임지은</span>
+      </div>
+
+      <div class="art-frame">
+        <img src="assets/celebrate-sheep-3d.jpg" alt="하트와 별 아래에서 눈웃음 지으며 점프하는 곰, 양, 토끼 3D 캐릭터" />
+      </div>
+
+      <div class="message-card">
+        <h1 class="message-title">새해 복 많이 받으세요!</h1>
+        <p id="s4-message" class="message-body">
+          2027년 한 해, 마음 깊이 편안하고 잔잔한 평안이 늘 함께하길 바라요.
+        </p>
+        <p class="message-sign">사랑을 담아, <span id="s4-sign-name" class="sender-highlight">임지은</span></p>
+        <div>
+          <button id="btn-next-msg" class="btn btn-white btn-small" type="button">다른 문구 보기</button>
+        </div>
+      </div>
+
+      <div class="share-card">
+        <h2 class="share-heading">내 이름으로 보내기</h2>
+        <p class="share-desc">
+          이름을 입력하면 주소에 내 이름이 쏙 들어가요.<br />
+          친구에게 공유하면 내 이름으로 깜짝 선물이 열려요!
+        </p>
+
+        <form id="name-form" class="input-row">
+          <input
+            id="name-input"
+            class="name-input"
+            type="text"
+            maxlength="20"
+            placeholder="여기에 이름을 입력하세요"
+            autocomplete="off"
+          />
+          <button class="btn btn-pink" type="submit">만들기</button>
+        </form>
+
+        <div id="result-box" class="result-box">
+          <p id="url-preview" class="url-preview"></p>
+          <div class="action-grid">
+            <button id="btn-copy" class="btn btn-yellow" type="button">링크 복사</button>
+            <button id="btn-share" class="btn btn-mint" type="button">공유하기</button>
+          </div>
+          <p class="tiny-note">
+            복사한 링크를 카톡·문자에 붙여 넣으면 입력한 이름으로 열려요.
+          </p>
+        </div>
+
+        <div class="replay-row">
+          <button id="btn-preview-new" class="btn btn-white btn-small" type="button">처음부터 다시 보기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const DEFAULT_NAME = "임지은";
+      const MESSAGES = [
+        "2027년 한 해, 마음 깊이 편안하고 잔잔한 평안이 늘 함께하길 바라요.",
+        "분주한 날들 속에서도 마음이 조용히 쉴 수 있는 따뜻한 순간이 많기를요.",
+        "새해의 모든 계절이 맑은 빛으로 물들고, 복된 소식이 자주 찾아오길 소망해요.",
+        "크고 작은 걱정들이 부드럽게 덜어지고, 고요하고 단단한 평화가 깃들길 바라요.",
+        "오늘 하루가 선물처럼 따뜻하게 열리고, 저녁엔 편안한 마음으로 잠들 수 있기를요.",
+        "지나온 시간의 수고 위로 포근한 위로와 넉넉한 복이 차곡차곡 쌓이는 한 해 되세요.",
+        "소중한 사람들과 웃음이 넘치고, 머무는 자리마다 온기가 가득한 2027년 보내세요.",
+        "밤이 지나면 어김없이 밝은 아침이 오듯, 당신의 날들이 늘 평안히 지켜지길 바라요.",
+        "애쓰지 않아도 마음이 먼저 넉넉해지고, 고마운 인연과 기쁨이 오래 머무는 새해 되기를요.",
+        "새해 복 많이 받으세요! 2027년 내내 평안하고 빛나는 날들만 가득하길 진심으로 바라요."
+      ];
+      let lastMsgIdx = -1;
+
+      function pickRandomMessage() {
+        let idx = Math.floor(Math.random() * MESSAGES.length);
+        if (MESSAGES.length > 1 && idx === lastMsgIdx) {
+          idx = (idx + 1 + Math.floor(Math.random() * (MESSAGES.length - 1))) % MESSAGES.length;
+        }
+        lastMsgIdx = idx;
+        return MESSAGES[idx];
+      }
+
+      function cleanName(raw) {
+        if (!raw) return "";
+        return String(raw).replace(/\s+/g, " ").trim().slice(0, 20);
+      }
+
+      function readSenderFromUrl() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const q = cleanName(params.get("from") || params.get("name"));
+          if (q) return q;
+        } catch (_) {}
+
+        try {
+          const hash = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : "";
+          if (hash.startsWith("from=")) {
+            const h = cleanName(hash.slice(5));
+            if (h) return h;
+          } else {
+            const h = cleanName(hash);
+            if (h && !h.includes("=")) return h;
+          }
+        } catch (_) {}
+
+        return DEFAULT_NAME;
+      }
+
+      let currentName = readSenderFromUrl();
+      let generatedUrl = "";
+
+      const stages = {
+        1: document.getElementById("stage-1"),
+        2: document.getElementById("stage-2"),
+        3: document.getElementById("stage-3"),
+        4: document.getElementById("stage-4"),
+      };
+
+      const elS1Name = document.getElementById("s1-name");
+      const elS3Name = document.getElementById("s3-name");
+      const elBalloonSign = document.getElementById("balloon-sign");
+      const elS4Badge = document.getElementById("s4-badge-name");
+      const elS4Message = document.getElementById("s4-message");
+      const elS4Sign = document.getElementById("s4-sign-name");
+      const elCountdown = document.getElementById("countdown-num");
+      const elNameForm = document.getElementById("name-form");
+      const elNameInput = document.getElementById("name-input");
+      const elResultBox = document.getElementById("result-box");
+      const elUrlPreview = document.getElementById("url-preview");
+      const elToast = document.getElementById("toast");
+
+      let toastTimer = null;
+      function showToast(msg) {
+        elToast.textContent = msg;
+        elToast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => elToast.classList.remove("show"), 2200);
+      }
+
+      function applyName(name) {
+        currentName = cleanName(name) || DEFAULT_NAME;
+        elS1Name.textContent = currentName;
+        elS3Name.textContent = currentName;
+        elBalloonSign.textContent = currentName;
+        elS4Badge.textContent = currentName;
+        elS4Sign.textContent = currentName;
+        document.title = currentName + "님이 보낸 2027 새해 깜짝 선물";
+      }
+
+      function buildShareUrl(name) {
+        const safeName = cleanName(name) || DEFAULT_NAME;
+        try {
+          const url = new URL(window.location.href);
+          url.hash = "";
+          url.search = "";
+          url.searchParams.set("from", safeName);
+          return url.toString();
+        } catch (_) {
+          return "?from=" + encodeURIComponent(safeName);
+        }
+      }
+
+      function showStage(num) {
+        Object.keys(stages).forEach((k) => {
+          stages[k].classList.toggle("active", Number(k) === num);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function playChime(freq, duration) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          const ctx = new AC();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + duration);
+        } catch (_) {}
+      }
+
+      // --- Canvas snow + pastel heart confetti + fireworks ---
+      const canvas = document.getElementById("fx-canvas");
+      const ctx = canvas.getContext("2d");
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const snow = [];
+      const particles = [];
+      let fireworkMode = false;
+      let lastFirework = 0;
+
+      const PALETTE = ["#ffa2b9", "#ffe26a", "#9fe3cb", "#a7c8ff", "#d4b5ff", "#ffb997"];
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initSnow() {
+        snow.length = 0;
+        const count = Math.min(48, Math.max(24, Math.floor(width / 16)));
+        for (let i = 0; i < count; i++) {
+          snow.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 2 + Math.random() * 3.8,
+            vy: 0.4 + Math.random() * 0.85,
+            vx: -0.35 + Math.random() * 0.7,
+            a: 0.35 + Math.random() * 0.5,
+          });
+        }
+      }
+
+      function burst(x, y, count, speed) {
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+          const v = speed * (0.45 + Math.random() * 0.75);
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * v,
+            vy: Math.sin(angle) * v - 0.6,
+            size: 4 + Math.random() * 5.5,
+            color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+            alpha: 1,
+            life: 0.9 + Math.random() * 0.55,
+            age: 0,
+            shape: Math.random() > 0.45 ? "circle" : "heart",
+          });
+        }
+      }
+
+      function drawHeart(x, y, size) {
+        ctx.beginPath();
+        const s = size * 0.6;
+        ctx.moveTo(x, y + s * 0.6);
+        ctx.bezierCurveTo(x - s * 1.4, y - s * 0.3, x - s * 0.7, y - s * 1.5, x, y - s * 0.5);
+        ctx.bezierCurveTo(x + s * 0.7, y - s * 1.5, x + s * 1.4, y - s * 0.3, x, y + s * 0.6);
+        ctx.fill();
+      }
+
+      let lastTs = 0;
+      function tick(ts) {
+        const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
+        lastTs = ts;
+
+        ctx.clearRect(0, 0, width, height);
+
+        // Snow
+        for (let i = 0; i < snow.length; i++) {
+          const f = snow[i];
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(ts * 0.001 + i) * 0.18;
+          if (f.y > height + 10) {
+            f.y = -10;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 10) f.x = -10;
+          if (f.x < -10) f.x = width + 10;
+
+          ctx.globalAlpha = f.a;
+          ctx.fillStyle = "#fffdf9";
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Gentle fireworks in reveal stage
+        if (fireworkMode && ts - lastFirework > 1150) {
+          lastFirework = ts;
+          const fx = width * (0.15 + Math.random() * 0.7);
+          const fy = height * (0.12 + Math.random() * 0.36);
+          burst(fx, fy, 18, 3.6);
+        }
+
+        // Particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.age += dt;
+          if (p.age >= p.life) {
+            particles.splice(i, 1);
+            continue;
+          }
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.075;
+          p.vx *= 0.985;
+          const ratio = 1 - p.age / p.life;
+          ctx.globalAlpha = Math.max(0, ratio);
+          ctx.fillStyle = p.color;
+          if (p.shape === "heart") {
+            drawHeart(p.x, p.y, p.size);
+          } else {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * 0.55, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(tick);
+      }
+
+      resize();
+      initSnow();
+      window.addEventListener("resize", () => {
+        resize();
+        initSnow();
+      });
+      requestAnimationFrame(tick);
+
+      // --- Interactions ---
+      let counting = false;
+      document.getElementById("btn-star").addEventListener("click", (e) => {
+        if (counting) return;
+        counting = true;
+        fireworkMode = false;
+        const rect = e.currentTarget.getBoundingClientRect();
+        burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 22, 4.4);
+        playChime(587.33, 0.25);
+
+        showStage(2);
+        const seq = ["3", "2", "1"];
+        let idx = 0;
+
+        function nextCount() {
+          elCountdown.textContent = seq[idx];
+          elCountdown.style.animation = "none";
+          void elCountdown.offsetWidth;
+          elCountdown.style.animation = "";
+          burst(width / 2, height * 0.44, 16, 4.0);
+          playChime(523.25 + idx * 110, 0.22);
+          idx++;
+          if (idx < seq.length) {
+            setTimeout(nextCount, 760);
+          } else {
+            setTimeout(() => {
+              counting = false;
+              showStage(3);
+            }, 780);
+          }
+        }
+
+        nextCount();
+      });
+
+      document.getElementById("btn-balloon").addEventListener("click", (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height * 0.38;
+        burst(cx, cy, 42, 6.2);
+        playChime(783.99, 0.35);
+        setTimeout(() => playChime(1046.5, 0.45), 110);
+
+        elS4Message.textContent = pickRandomMessage();
+        fireworkMode = true;
+        lastFirework = performance.now() - 800;
+        showStage(4);
+      });
+
+      document.getElementById("btn-next-msg").addEventListener("click", () => {
+        elS4Message.textContent = pickRandomMessage();
+        burst(width / 2, height * 0.45, 18, 4.0);
+        playChime(659.25, 0.22);
+      });
+
+      elNameForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = cleanName(elNameInput.value);
+        if (!val) {
+          showToast("이름을 입력해 주세요!");
+          elNameInput.focus();
+          return;
+        }
+        applyName(val);
+        generatedUrl = buildShareUrl(val);
+        elUrlPreview.textContent = generatedUrl;
+        elResultBox.classList.add("show");
+
+        try {
+          window.history.replaceState({}, "", generatedUrl);
+        } catch (_) {}
+
+        burst(width / 2, height * 0.55, 22, 4.5);
+        showToast(val + "님 전용 링크가 만들어졌어요!");
+      });
+
+      document.getElementById("btn-copy").addEventListener("click", () => {
+        const targetUrl = generatedUrl || buildShareUrl(currentName);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(targetUrl).then(
+            () => showToast("링크 복사 완료! 친구에게 보내 보세요"),
+            () => { selectUrlPreview(); fallbackCopy(targetUrl); }
+          );
+        } else {
+          selectUrlPreview();
+          fallbackCopy(targetUrl);
+        }
+      });
+
+      function selectUrlPreview() {
+        try {
+          const range = document.createRange();
+          range.selectNodeContents(elUrlPreview);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        } catch (_) {}
+      }
+
+      function fallbackCopy(text) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          if (ok) {
+            showToast("링크 복사 완료! 친구에게 보내 보세요");
+          } else {
+            showToast("위 주소를 길게 눌러 복사해 주세요!");
+          }
+        } catch (_) {
+          showToast("위 주소를 길게 눌러 복사해 주세요!");
+        }
+      }
+
+      document.getElementById("btn-share").addEventListener("click", () => {
+        const targetUrl = generatedUrl || buildShareUrl(currentName);
+        const title = currentName + "님이 보낸 2027 새해 깜짝 선물";
+        const text = currentName + "님이 새해 깜짝 선물을 남겼어요! 눌러서 확인해 보세요";
+        if (navigator.share) {
+          navigator.share({ title, text, url: targetUrl }).catch(() => {});
+        } else {
+          selectUrlPreview();
+          fallbackCopy(targetUrl);
+        }
+      });
+
+      document.getElementById("btn-preview-new").addEventListener("click", () => {
+        fireworkMode = false;
+        showStage(1);
+      });
+
+      // Init
+      applyName(currentName);
+      if (readSenderFromUrl() !== DEFAULT_NAME) {
+        elNameInput.value = "";
+      }
+    })();
+  </script>
+</body>
+</html>
